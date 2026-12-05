@@ -5,7 +5,7 @@ import { NAV_ITEMS, ROUTES } from '@/data/nav'
 
 export function Header() {
   return (
-    <header>
+    <header className="site-head">
       <div className="wrap">
         <div className="top mono">
           <Link className="brand" to={ROUTES.home}>
