@@ -115,6 +115,11 @@ pre,
 }
 
 /* header */
+/* Keeps nav clickable: tight-leading display titles have an inline hit area taller than their box. */
+.site-head {
+  position: relative;
+  z-index: 2;
+}
 .top {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -193,8 +198,12 @@ pre,
   gap: 24px;
   align-items: end;
 }
+.ptitle .title-col {
+  container-type: inline-size;
+}
+/* Shrinks long words (set via --title-chars) so they never spill into the paragraph column. */
 .ptitle h1 {
-  font-size: clamp(64px, 12vw, 160px);
+  font-size: min(clamp(64px, 12vw, 160px), calc(100cqi / (var(--title-chars, 8) * 0.5)));
 }
 .ptitle p {
   margin: 0;
