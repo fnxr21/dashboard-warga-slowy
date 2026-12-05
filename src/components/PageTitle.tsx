@@ -8,22 +8,26 @@ interface PageTitleProps {
 }
 
 export function PageTitle({ crumb, title, accent, children }: PageTitleProps) {
+  // The longest word drives the font size so it never spills out of its column.
   const titleStyle = {
     '--title-chars': Math.max(title.length, accent.length),
   } as CSSProperties
 
   return (
-    <section className="ptitle">
-      <div className="wrap">
-        <div className="title-col">
-          <div className="mono crumb">↘ {crumb}</div>
-          <h1 className="big" style={titleStyle}>
+    <section className="py-8 lg:py-12">
+      <div className="container-site grid items-end gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-6">
+        <div className="@container">
+          <div className="mb-3.5 label text-ac">↘ {crumb}</div>
+          <h1
+            className="headline text-[length:min(clamp(56px,12vw,160px),calc(100cqi/(var(--title-chars)*0.5)))]"
+            style={titleStyle}
+          >
             {title}
             <br />
-            <span className="g">{accent}</span>
+            <span className="text-ac">{accent}</span>
           </h1>
         </div>
-        <p className="mu">{children}</p>
+        <p className="m-0 max-w-[30em] text-mu">{children}</p>
       </div>
     </section>
   )

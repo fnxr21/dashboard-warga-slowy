@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PageTitle } from '@/components/PageTitle'
+import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
-import '@/styles/pages/faq.css'
 
 const FAQS: ReadonlyArray<{ q: string; a: ReactNode }> = [
   {
@@ -70,47 +70,49 @@ export default function FaqPage() {
         kanal di bawah.
       </PageTitle>
 
-      <section className="faq sec">
-        <div className="wrap">
-          <div className="hd">
-            <h2>FAQ</h2>
-          </div>
-          <div>
-            {FAQS.map(({ q, a }) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+      <Section inner="grid gap-2 md:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] md:gap-6">
+        <SectionHeading>FAQ</SectionHeading>
+        <div>
+          {FAQS.map(({ q, a }) => (
+            <details key={q} className="faq-item">
+              <summary>{q}</summary>
+              <p className="mt-0 mb-4 text-mu">{a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="ct sec" id="kontak">
-        <div className="wrap">
-          <div>
-            <h2 className="big h2big">
-              Kontak
-              <br />
-              <span className="g">& sosial</span>
-            </h2>
-            <p className="mu ct-text">
-              Cara tercepat bertanya adalah lewat server Discord Warga Slowy. Untuk hal lain, kirim
-              pesan atau komentar di media sosial Arfy Slowy.
-            </p>
-          </div>
-          <dl>
-            {CONTACTS.map((c) => (
-              <div key={c.label}>
-                <dt>{c.label}</dt>
-                <dd>
-                  <a href={c.href}>{c.text}</a>
-                </dd>
-              </div>
-            ))}
-          </dl>
+      <Section id="kontak" inner="grid items-start gap-8 md:grid-cols-2 md:gap-12">
+        <div>
+          <PosterHeading>
+            Kontak
+            <br />
+            <span className="text-ac">& sosial</span>
+          </PosterHeading>
+          <p className="mt-4 mb-0 max-w-[30em] text-mu">
+            Cara tercepat bertanya adalah lewat server Discord Warga Slowy. Untuk hal lain, kirim
+            pesan atau komentar di media sosial Arfy Slowy.
+          </p>
         </div>
-      </section>
+        <dl className="m-0 border-t border-ln">
+          {CONTACTS.map((c) => (
+            <div
+              key={c.label}
+              className="grid gap-0.5 border-b border-ln py-3.5 xs:grid-cols-[9em_minmax(0,1fr)] xs:gap-3"
+            >
+              <dt className="font-mono text-[13px] font-bold text-ac uppercase">{c.label}</dt>
+              <dd className="m-0">
+                <a
+                  href={c.href}
+                  className="border-b border-ln wrap-anywhere no-underline hover:border-ac hover:text-ac"
+                >
+                  {c.text}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
     </>
   )
 }

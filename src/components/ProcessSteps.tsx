@@ -84,13 +84,16 @@ export function ProcessSteps() {
   return (
     <div>
       {STEPS.map(({ title, text, icon }) => (
-        <div className="step" key={title}>
-          <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+        <div
+          key={title}
+          className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-4 border-b border-ln py-4 sm:grid-cols-[52px_minmax(0,1fr)] sm:gap-4.5"
+        >
+          <svg className="size-11 sm:size-13" viewBox="0 0 52 52" aria-hidden="true">
             {icon}
           </svg>
           <div>
-            <h3>{title}</h3>
-            <p>{text}</p>
+            <h3 className="m-0 font-mono text-[15px] font-bold uppercase sm:text-base">{title}</h3>
+            <p className="mt-0.5 mb-0 font-mono text-[13px]/normal text-mu">{text}</p>
           </div>
         </div>
       ))}
