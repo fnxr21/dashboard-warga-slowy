@@ -1,0 +1,43 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+*.tsbuildinfo
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.local
+
+# manual reference files (design source, notes)
+manual/
+# --- Secrets: never commit ---
+*.env
+!.env.sample
+credential-google.json
+*credential*.json
+*service-account*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+secrets/
+# --- Claude Code personal settings ---
+.claude/settings.local.json
+# --- claude-secure: local only, not committed ---
+.claude/
+CLAUDE.md

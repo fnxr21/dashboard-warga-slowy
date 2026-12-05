@@ -1,0 +1,56 @@
+.faq .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr);
+  gap: 24px;
+}
+.ct .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+.ct dl {
+  margin: 0;
+  border-top: 1px solid var(--ln);
+}
+.ct dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ln);
+}
+.ct dt {
+  font:
+    700 13px 'Space Mono',
+    monospace;
+  text-transform: uppercase;
+  color: var(--ac);
+}
+.ct dd {
+  margin: 0;
+}
+.ct dd a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--ln);
+}
+.ct dd a:hover {
+  color: var(--ac);
+  border-color: var(--ac);
+}
+@media (max-width: 800px) {
+  .faq .wrap,
+  .ct .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .ct dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.ct-text {
+  margin-top: 16px;
+  max-width: 30em;
+}

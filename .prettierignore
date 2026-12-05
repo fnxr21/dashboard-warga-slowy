@@ -1,0 +1,4 @@
+dist
+node_modules
+manual
+package-lock.json
