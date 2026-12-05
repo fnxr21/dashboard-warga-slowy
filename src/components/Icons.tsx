@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import type { SocialKey } from '@/data/links'
 
-const SOCIAL_PATHS: Record<SocialKey, React.ReactNode> = {
+const SOCIAL_PATHS: Record<SocialKey, ReactNode> = {
   youtube: (
     <>
       <rect
@@ -86,7 +87,7 @@ export function SocialIcon({ name }: { name: SocialKey }) {
   )
 }
 
-export function ArrowUpRight({ className = 'arr' }: { className?: string }) {
+export function ArrowUpRight({ className }: { className?: string }) {
   return (
     <svg className={className} width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
       <path d="M3 15L15 3M6 3h9v9" stroke="currentColor" strokeWidth="2.5" fill="none" />
@@ -95,5 +96,17 @@ export function ArrowUpRight({ className = 'arr' }: { className?: string }) {
 }
 
 export function Logo({ size = 34 }: { size?: number }) {
-  return <img src="/logo.svg" width={size} height={size} alt="" style={{ display: 'block' }} />
+  return <img src="/logo.svg" width={size} height={size} alt="" className="block shrink-0" />
+}
+
+export function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      {open ? (
+        <path d="M4 4l14 14M18 4L4 18" stroke="currentColor" strokeWidth="2.5" />
+      ) : (
+        <path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" strokeWidth="2.5" />
+      )}
+    </svg>
+  )
 }

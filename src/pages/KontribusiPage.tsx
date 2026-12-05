@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle'
 import { Terminal, type TerminalLine } from '@/components/Terminal'
-import '@/styles/pages/kontribusi.css'
+import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 
 const WAYS = [
   {
@@ -58,62 +58,62 @@ export default function KontribusiPage() {
         dan lebih lengkap.
       </PageTitle>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="hd">
-            <h2>Cara membantu</h2>
-          </div>
-          <div className="ways">
-            {WAYS.map((w, i) => (
-              <div key={w.title} className="way">
-                <span className="k">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </div>
-            ))}
-          </div>
+      <Section>
+        <SectionHeading>Cara membantu</SectionHeading>
+        <div className="grid gap-4 md:grid-cols-3">
+          {WAYS.map((w, i) => (
+            <div key={w.title} className="border border-ln p-5 sm:p-6">
+              <span className="font-display text-[56px]/none text-ac">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-3 mb-1.5 font-mono text-[17px] font-bold uppercase">{w.title}</h3>
+              <p className="m-0 text-mu">{w.text}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="flow sec">
-        <div className="wrap">
-          <div>
-            <h2 className="big h2big">
-              Alur
-              <br />
-              pull request
-            </h2>
-            <ol>
-              {PR_STEPS.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-          </div>
-          <Terminal title="alur kontribusi" lines={PR_COMMANDS} />
-        </div>
-      </section>
-
-      <section className="rules sec" id="pedoman">
-        <div className="wrap">
-          <div>
-            <h2 className="big h2big">
-              Pedoman
-              <br />
-              <span className="g">warga</span>
-            </h2>
-          </div>
-          <ol className="jl">
-            {GUIDELINES.map((g) => (
-              <li key={g.title}>
-                <div>
-                  <h3>{g.title}</h3>
-                  <p>{g.text}</p>
-                </div>
+      <Section
+        className="bg-cr text-bk"
+        inner="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12"
+      >
+        <div>
+          <PosterHeading>
+            Alur
+            <br />
+            pull request
+          </PosterHeading>
+          <ol className="mt-4 mb-0 list-decimal pl-5.5">
+            {PR_STEPS.map((s) => (
+              <li key={s} className="my-1.5">
+                {s}
               </li>
             ))}
           </ol>
         </div>
-      </section>
+        <Terminal title="alur kontribusi" lines={PR_COMMANDS} />
+      </Section>
+
+      <Section
+        id="pedoman"
+        inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12"
+      >
+        <PosterHeading>
+          Pedoman
+          <br />
+          <span className="text-ac">warga</span>
+        </PosterHeading>
+        <ol className="num-list">
+          {GUIDELINES.map((g) => (
+            <li key={g.title}>
+              <div>
+                <h3 className="mt-0 mb-1 font-mono text-[15px] font-bold uppercase">{g.title}</h3>
+                <p className="m-0 text-[15px] text-mu">{g.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
     </>
   )
 }

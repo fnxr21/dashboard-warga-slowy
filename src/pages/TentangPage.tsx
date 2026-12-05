@@ -1,8 +1,10 @@
+import clsx from 'clsx'
 import { PageTitle } from '@/components/PageTitle'
 import { Stamp } from '@/components/Stamp'
+import { ButtonLink, ButtonRow } from '@/components/ui/ButtonLink'
+import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
-import '@/styles/pages/tentang.css'
 
 const FACTS = [
   { value: '37', label: 'Repositori publik di GitHub' },
@@ -47,133 +49,145 @@ export default function TentangPage() {
         apa yang kami pegang.
       </PageTitle>
 
-      <section className="what sec">
-        <div className="wrap">
-          <div>
-            <div className="hd">
-              <h2>Sebenarnya, Warga Slowy itu apa?</h2>
+      <Section inner="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <SectionHeading>Sebenarnya, Warga Slowy itu apa?</SectionHeading>
+          <p className="mt-0 mb-4 text-base sm:text-lg">
+            Warga Slowy adalah komunitas penonton dan pembelajar kanal YouTube{' '}
+            <strong>Arfy Slowy</strong>. Isinya orang-orang yang ingin paham pemrograman sampai ke
+            akarnya, bukan sekadar bisa menyalin kode.
+          </p>
+          <p className="m-0 text-base text-mu sm:text-lg">
+            Materinya merentang dari bahasa tingkat tinggi seperti Python dan Java, turun ke Rust,
+            lalu sampai ke Assembly AArch64, arsitektur komputer, bootloader, dan sistem operasi.
+            Semua kode sumbernya dibagikan terbuka di GitHub.
+          </p>
+        </div>
+        <div className="grid border border-ln sm:grid-cols-3">
+          {FACTS.map((f) => (
+            <div
+              key={f.label}
+              className="border-b border-ln p-5 last:border-b-0 sm:border-r sm:border-b-0 sm:p-5.5 sm:last:border-r-0"
+            >
+              <b className="block font-display text-[clamp(44px,5vw,64px)]/none font-normal text-ac">
+                {f.value}
+              </b>
+              <span className="font-mono text-xs font-bold uppercase">{f.label}</span>
             </div>
-            <p>
-              Warga Slowy adalah komunitas penonton dan pembelajar kanal YouTube{' '}
-              <strong>Arfy Slowy</strong>. Isinya orang-orang yang ingin paham pemrograman sampai ke
-              akarnya, bukan sekadar bisa menyalin kode.
-            </p>
-            <p className="mu">
-              Materinya merentang dari bahasa tingkat tinggi seperti Python dan Java, turun ke Rust,
-              lalu sampai ke Assembly AArch64, arsitektur komputer, bootloader, dan sistem operasi.
-              Semua kode sumbernya dibagikan terbuka di GitHub.
-            </p>
-          </div>
-          <div className="facts">
-            {FACTS.map((f) => (
-              <div key={f.label}>
-                <b>{f.value}</b>
-                <span>{f.label}</span>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        className="bg-cr text-bk"
+        inner="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14"
+      >
+        <PosterHeading>
+          Cerita
+          <br />
+          nya
+        </PosterHeading>
+        <div>
+          <p className="mt-0 mb-4 max-w-[36em] text-base sm:text-lg">
+            Banyak orang belajar pemrograman dengan terburu-buru: kejar framework terbaru, lompat
+            dari tutorial ke tutorial, lalu bingung ketika ada yang rusak di level bawah.
+          </p>
+          <p className="mt-0 mb-4 max-w-[36em] text-base sm:text-lg">
+            Warga Slowy mengambil jalan sebaliknya. Pelan-pelan, satu konsep sampai benar-benar
+            paham, sambil membongkar cara kerja mesin di balik kode. Karena ketika fondasinya kuat,
+            belajar hal baru jadi jauh lebih ringan.
+          </p>
+          <div className="mt-6 grid border border-bk sm:grid-cols-3">
+            {APPROACHES.map((a) => (
+              <div
+                key={a.title}
+                className="border-b border-bk p-4 last:border-b-0 last:bg-bk last:text-cr sm:border-r sm:border-b-0 sm:last:border-r-0"
+              >
+                <b className="block font-display text-[26px] font-normal uppercase">{a.title}</b>
+                <span className="font-mono text-[13px]/normal">{a.text}</span>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="story sec">
-        <div className="wrap">
-          <div>
-            <h2 className="big h2big">
-              Cerita
-              <br />
-              nya
-            </h2>
-          </div>
-          <div>
-            <p>
-              Banyak orang belajar pemrograman dengan terburu-buru: kejar framework terbaru, lompat
-              dari tutorial ke tutorial, lalu bingung ketika ada yang rusak di level bawah.
-            </p>
-            <p>
-              Warga Slowy mengambil jalan sebaliknya. Pelan-pelan, satu konsep sampai benar-benar
-              paham, sambil membongkar cara kerja mesin di balik kode. Karena ketika fondasinya
-              kuat, belajar hal baru jadi jauh lebih ringan.
-            </p>
-            <div className="gap">
-              {APPROACHES.map((a) => (
-                <div key={a.title}>
-                  <b>{a.title}</b>
-                  <span>{a.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+      <Section inner="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="relative mx-auto grid aspect-square w-full max-w-90 place-items-center bg-ac md:max-w-105">
+          <span className="absolute top-4.5 -left-2 -rotate-6 bg-cr px-3.5 py-1.5 label text-bk sm:-left-3">
+            Pendiri & pengajar
+          </span>
+          <TerminalBadge />
         </div>
-      </section>
-
-      <section className="who sec">
-        <div className="wrap">
-          <div className="badge">
-            <span className="tape mono">Pendiri & pengajar</span>
-            <TerminalBadge />
+        <div>
+          <div className="mb-3.5 label text-ac">↘ Kreator</div>
+          <h2 className="headline text-[clamp(48px,7vw,96px)]">
+            Arfy
+            <br />
+            <span className="text-ac">Slowy</span>
+          </h2>
+          <div className="mt-3.5 mb-4.5 label text-ac">
+            Software engineer · Kreator konten pemrograman
           </div>
-          <div>
-            <div className="mono crumb">↘ Kreator</div>
-            <h2 className="big">
-              Arfy
-              <br />
-              <span className="g">Slowy</span>
-            </h2>
-            <div className="mono role">Software engineer · Kreator konten pemrograman</div>
-            <p className="mu prose-narrow">
-              Orang di balik kanal YouTube @arfyslowy dan organisasi GitHub WargaSlowy. Lewat video
-              tutorial dan sesi live, Arfy mengajak penonton belajar dari dasar sampai ngoprek
-              sistem tingkat rendah, dengan semua kode dibagikan terbuka.
-            </p>
-            <div className="btns creator-links">
-              <a className="btn ac" href={LINKS.portfolio}>
-                Lihat portofolio ↗
-              </a>
-              {CREATOR_LINKS.map((l) => (
-                <a key={l.label} className="btn" href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="vals sec">
-        <div className="wrap">
-          <div className="hd">
-            <h2>Yang kita pegang</h2>
-          </div>
-          <div className="grid">
-            {VALUES.map((v, i) => (
-              <div key={v.title} className={v.highlight ? 'val hl' : 'val'}>
-                <span className="k">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
+          <p className="my-4 max-w-[34em] text-mu">
+            Orang di balik kanal YouTube @arfyslowy dan organisasi GitHub WargaSlowy. Lewat video
+            tutorial dan sesi live, Arfy mengajak penonton belajar dari dasar sampai ngoprek sistem
+            tingkat rendah, dengan semua kode dibagikan terbuka.
+          </p>
+          <ButtonRow className="mt-5.5">
+            <ButtonLink variant="accent" href={LINKS.portfolio}>
+              Lihat portofolio ↗
+            </ButtonLink>
+            {CREATOR_LINKS.map((l) => (
+              <ButtonLink key={l.label} href={l.href}>
+                {l.label}
+              </ButtonLink>
             ))}
-          </div>
+          </ButtonRow>
         </div>
-      </section>
+      </Section>
 
-      <section className="crowd cta sec">
-        <div className="wrap">
-          <div>
-            <div className="mono crumb">↘ Digerakkan oleh komunitas</div>
-            <h2 className="big">
-              Kamu juga
-              <br />
-              <span className="g">bagian.</span>
-            </h2>
-            <p className="mu prose-narrow crowd-text">
-              Warga Slowy tumbuh dari orang-orang yang menonton, bertanya, memperbaiki typo, dan
-              membagikan materi ke temannya. Setiap kontribusi kecil membuat ruang belajar ini lebih
-              baik.
-            </p>
-          </div>
-          <Stamp href={ROUTES.kontribusi} lines={['Ikut', 'kontribusi']} />
+      <Section>
+        <SectionHeading>Yang kita pegang</SectionHeading>
+        <div className="grid gap-4 md:grid-cols-3">
+          {VALUES.map((v, i) => (
+            <div
+              key={v.title}
+              className={clsx(
+                'flex flex-col gap-2.5 border p-5 sm:p-6',
+                v.highlight ? 'border-acid bg-acid text-ink' : 'border-ln',
+              )}
+            >
+              <span
+                className={clsx(
+                  'font-display text-[56px]/none',
+                  v.highlight ? 'text-ink' : 'text-ac',
+                )}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="m-0 font-mono text-lg font-bold uppercase">{v.title}</h3>
+              <p className={clsx('m-0', v.highlight ? 'text-ink' : 'text-mu')}>{v.text}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <Section inner="grid items-end gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.55fr)]">
+        <div>
+          <div className="mb-3.5 label text-ac">↘ Digerakkan oleh komunitas</div>
+          <h2 className="headline text-[clamp(54px,9vw,128px)]">
+            Kamu juga
+            <br />
+            <span className="text-ac">bagian.</span>
+          </h2>
+          <p className="mt-4.5 mb-0 max-w-[34em] text-mu">
+            Warga Slowy tumbuh dari orang-orang yang menonton, bertanya, memperbaiki typo, dan
+            membagikan materi ke temannya. Setiap kontribusi kecil membuat ruang belajar ini lebih
+            baik.
+          </p>
+        </div>
+        <Stamp href={ROUTES.kontribusi} lines={['Ikut', 'kontribusi']} />
+      </Section>
     </>
   )
 }
@@ -181,7 +195,7 @@ export default function TentangPage() {
 function TerminalBadge() {
   const text = { fontFamily: 'Space Mono,monospace', fontSize: 13, fontWeight: 700 }
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true">
+    <svg className="h-auto w-[70%]" viewBox="0 0 200 200" aria-hidden="true">
       <rect x="30" y="40" width="140" height="110" fill="#0e0e0c" />
       <rect x="30" y="40" width="140" height="18" fill="#2a2a26" />
       <rect x="38" y="45" width="8" height="8" fill="#8fd400" />

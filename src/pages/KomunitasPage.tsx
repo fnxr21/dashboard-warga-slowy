@@ -1,6 +1,9 @@
+import clsx from 'clsx'
+import type { ReactNode } from 'react'
 import { PageTitle } from '@/components/PageTitle'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
-import '@/styles/pages/komunitas.css'
 
 const PLATFORMS = [
   {
@@ -36,6 +39,48 @@ const PLATFORMS = [
   },
 ]
 
+const JOIN_STEPS: ReadonlyArray<{ title: string; body: ReactNode }> = [
+  {
+    title: 'Masuk Discord',
+    body: (
+      <>
+        Gabung ke <a href={LINKS.discord}>server Discord Warga Slowy</a>, kenalan, dan tanya apa
+        saja di sana.
+      </>
+    ),
+  },
+  {
+    title: 'Subscribe YouTube',
+    body: (
+      <>
+        Nyalakan notifikasi di <a href={LINKS.youtube}>youtube.com/@arfyslowy</a> untuk video baru
+        dan jadwal live.
+      </>
+    ),
+  },
+  {
+    title: 'Follow Instagram & Threads',
+    body: (
+      <>
+        Ikuti <a href={LINKS.instagram}>@arfy.slowy</a> di Instagram dan{' '}
+        <a href={LINKS.threads}>Threads</a> supaya tidak ketinggalan info.
+      </>
+    ),
+  },
+  {
+    title: 'Star repositori di GitHub',
+    body: (
+      <>
+        Clone materi yang mau kamu pelajari dari <a href={LINKS.github}>github.com/WargaSlowy</a>.
+      </>
+    ),
+  },
+  {
+    title: 'Ikut live, bawa pertanyaan',
+    body: 'Tanya di chat livestream atau kolom komentar video. Tidak ada pertanyaan yang terlalu dasar.',
+  },
+]
+
 export default function KomunitasPage() {
   return (
     <>
@@ -44,103 +89,76 @@ export default function KomunitasPage() {
         kumpul utamanya di Discord.
       </PageTitle>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="hd">
-            <h2>Tempat nongkrong</h2>
-          </div>
-          <div className="plat">
-            {PLATFORMS.map((p) => (
-              <a key={p.name} className={p.hot ? 'pl hot' : 'pl'} href={p.href}>
-                <span className="k">{p.name}</span>
-                <span className="h">{p.handle}</span>
-                <p className={p.hot ? undefined : 'mu'}>{p.text}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="join sec">
-        <div className="wrap">
-          <div>
-            <h2 className="big h2big">
-              Cara jadi
-              <br />
-              <span className="g">warga</span>
-            </h2>
-          </div>
-          <ol className="jl">
-            <li>
-              <div>
-                <h3>Masuk Discord</h3>
-                <p>
-                  Gabung ke <a href={LINKS.discord}>server Discord Warga Slowy</a>, kenalan, dan
-                  tanya apa saja di sana.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Subscribe YouTube</h3>
-                <p>
-                  Nyalakan notifikasi di <a href={LINKS.youtube}>youtube.com/@arfyslowy</a> untuk
-                  video baru dan jadwal live.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Follow Instagram & Threads</h3>
-                <p>
-                  Ikuti <a href={LINKS.instagram}>@arfy.slowy</a> di Instagram dan{' '}
-                  <a href={LINKS.threads}>Threads</a> supaya tidak ketinggalan info.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Star repositori di GitHub</h3>
-                <p>
-                  Clone materi yang mau kamu pelajari dari{' '}
-                  <a href={LINKS.github}>github.com/WargaSlowy</a>.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Ikut live, bawa pertanyaan</h3>
-                <p>
-                  Tanya di chat livestream atau kolom komentar video. Tidak ada pertanyaan yang
-                  terlalu dasar.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="live sec">
-        <div className="wrap">
-          <div>
-            <div className="mono live-crumb">↘ Belajar bareng</div>
-            <h2 className="big">
-              Ketinggalan
-              <br />
-              live?
-            </h2>
-          </div>
-          <div>
-            <p className="live-text">
-              Materi setiap sesi livestream dikumpulkan di repositori <code>belajar_bareng</code>{' '}
-              dalam bentuk notebook. Buka, jalankan, dan susul dengan santai.
-            </p>
-            <a className="btn" href={`${LINKS.github}/belajar_bareng`}>
-              Buka belajar_bareng ↗
+      <Section>
+        <SectionHeading>Tempat nongkrong</SectionHeading>
+        {/* 1px gaps over a line-coloured background draw the grid rules without doubled borders. */}
+        <div className="grid gap-px border border-ln bg-ln sm:grid-cols-2 lg:grid-cols-5">
+          {PLATFORMS.map((p) => (
+            <a
+              key={p.name}
+              href={p.href}
+              className={clsx(
+                'group flex min-h-44 flex-col gap-2.5 p-5 no-underline transition-colors duration-150 sm:min-h-55 sm:p-6',
+                p.hot
+                  ? 'bg-acid text-ink hover:bg-cr hover:text-bk sm:col-span-2 lg:col-span-1'
+                  : 'bg-bk hover:bg-acid hover:text-ink',
+              )}
+            >
+              <span className="font-display text-[40px]/none uppercase sm:text-5xl">{p.name}</span>
+              <span className="font-mono text-[13px] font-bold uppercase">{p.handle}</span>
+              <p
+                className={clsx(
+                  'mt-auto mb-0 text-[15px]',
+                  !p.hot && 'text-mu group-hover:text-ink',
+                )}
+              >
+                {p.text}
+              </p>
             </a>
-          </div>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <Section inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
+        <PosterHeading>
+          Cara jadi
+          <br />
+          <span className="text-ac">warga</span>
+        </PosterHeading>
+        <ol className="num-list">
+          {JOIN_STEPS.map((s) => (
+            <li key={s.title}>
+              <div>
+                <h3 className="mt-0 mb-1 font-mono text-[15px] font-bold uppercase">{s.title}</h3>
+                <p className="m-0 text-[15px] text-mu">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section
+        className="bg-acid text-ink"
+        inner="grid items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+      >
+        <div>
+          <div className="mb-3 label">↘ Belajar bareng</div>
+          <h2 className="headline text-[clamp(48px,7vw,96px)]">
+            Ketinggalan
+            <br />
+            live?
+          </h2>
+        </div>
+        <div>
+          <p className="mt-0 mb-5 text-base sm:text-lg">
+            Materi setiap sesi livestream dikumpulkan di repositori <code>belajar_bareng</code>{' '}
+            dalam bentuk notebook. Buka, jalankan, dan susul dengan santai.
+          </p>
+          <ButtonLink variant="ink" href={`${LINKS.github}/belajar_bareng`}>
+            Buka belajar_bareng ↗
+          </ButtonLink>
+        </div>
+      </Section>
     </>
   )
 }
