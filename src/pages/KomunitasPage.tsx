@@ -92,19 +92,22 @@ export default function KomunitasPage() {
       <Section>
         <SectionHeading>Tempat nongkrong</SectionHeading>
         {/* 1px gaps over a line-coloured background draw the grid rules without doubled borders. */}
-        <div className="grid gap-px border border-ln bg-ln sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-px border border-ln bg-ln sm:grid-cols-2 xl:grid-cols-5">
           {PLATFORMS.map((p) => (
             <a
               key={p.name}
               href={p.href}
               className={clsx(
-                'group flex min-h-44 flex-col gap-2.5 p-5 no-underline transition-colors duration-150 sm:min-h-55 sm:p-6',
+                'group @container flex min-h-44 flex-col gap-2.5 p-5 no-underline transition-colors duration-150 sm:min-h-55 sm:p-6',
                 p.hot
-                  ? 'bg-acid text-ink hover:bg-cr hover:text-bk sm:col-span-2 lg:col-span-1'
+                  ? 'bg-acid text-ink hover:bg-cr hover:text-bk sm:col-span-2 xl:col-span-1'
                   : 'bg-bk hover:bg-acid hover:text-ink',
               )}
             >
-              <span className="font-display text-[40px]/none uppercase sm:text-5xl">{p.name}</span>
+              {/* Scales with the card so the longest name ("Instagram") fits the 5-column row. */}
+              <span className="font-display text-[length:min(3rem,21cqi)]/none uppercase">
+                {p.name}
+              </span>
               <span className="font-mono text-[13px] font-bold uppercase">{p.handle}</span>
               <p
                 className={clsx(
