@@ -1,24 +1,21 @@
 import { Link } from 'react-router'
 import { ProcessSteps } from '@/components/ProcessSteps'
-import { RepoRow } from '@/components/RepoRow'
 import { Stamp } from '@/components/Stamp'
 import { TopicMap } from '@/components/TopicMap'
 import { ButtonLink, ButtonRow } from '@/components/ui/ButtonLink'
-import { Section, SectionHeading } from '@/components/ui/Section'
+import { PosterHeading, Section } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
-import { REPOS } from '@/data/repos'
 import { STACK } from '@/data/stack'
-
-const PREVIEW_COUNT = 4
 
 export default function HomePage() {
   return (
     <>
       <section>
-        <div className="container-site grid gap-8 pt-3 pb-11 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-6">
-          <div>
-            <h1 className="headline text-[clamp(76px,15vw,200px)]">
+        <div className="container-site grid gap-8 pt-3 pb-11 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+          {/* Headline is capped by its own column width (~2.5em for "WARGA") so it never reaches the logo. */}
+          <div className="@container">
+            <h1 className="headline text-[length:min(clamp(76px,15vw,200px),38cqi)]">
               Warga<span className="block text-ac">Slowy</span>
             </h1>
             <div className="mt-5.5 flex items-center gap-3.5 font-display text-[clamp(24px,3vw,34px)] tracking-[0.06em]">
@@ -35,7 +32,7 @@ export default function HomePage() {
             </div>
             <p className="mt-4.5 mb-6 max-w-[32em] text-mu">
               Rumah bagi penonton dan pembelajar kanal{' '}
-              <strong className="text-cr">Arfy Slowy</strong>, software engineer yang mengajar
+              <strong className="text-cr">Warga Slowy</strong>, software engineer yang mengajar
               pemrograman dari Python sampai Assembly. Pelan-pelan, asal paham.
             </p>
             <ButtonRow>
@@ -58,21 +55,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Section inner="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <div className="lg:pr-9">
-          <SectionHeading>Materi terpilih</SectionHeading>
-          <div>
-            {REPOS.slice(0, PREVIEW_COUNT).map((repo, index) => (
-              <RepoRow key={repo.name} repo={repo} index={index} />
-            ))}
-          </div>
-          <div className="flex justify-between pt-3.5 label">
+      <Section inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
+        <div>
+          <PosterHeading>
+            Catatan
+            <br />
+            <span className="text-ac">proses</span>
+          </PosterHeading>
+          <div className="mt-5 flex justify-between gap-4 label md:max-w-xs">
             <Link to={ROUTES.materi}>Lihat semua materi</Link>
             <span className="text-ac">+</span>
           </div>
         </div>
-        <div className="mt-8 border-t border-ac pt-8 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-9">
-          <SectionHeading className="text-ac">Catatan proses</SectionHeading>
+        <div className="border-t border-ln">
           <ProcessSteps />
         </div>
       </Section>
@@ -127,16 +122,37 @@ function HeroDisc() {
             <feBlend in="SourceGraphic" mode="multiply" />
           </filter>
         </defs>
-        <image href="/logo.svg" x="40" y="10" width="340" height="340" filter="url(#gr)" />
-        <rect x="14" y="36" width="96" height="20" fill="#e6e1d3" transform="rotate(-8 62 46)" />
-        <rect x="318" y="316" width="72" height="18" fill="#e6e1d3" transform="rotate(6 354 325)" />
-        <g fill="#e6e1d3">
+        <image
+          href="/wargaslowy_banner.png"
+          x="40"
+          y="10"
+          width="340"
+          height="340"
+          filter="url(#gr)"
+        />
+        <rect
+          x="14"
+          y="36"
+          width="96"
+          height="20"
+          fill="var(--color-cr)"
+          transform="rotate(-8 62 46)"
+        />
+        <rect
+          x="318"
+          y="316"
+          width="72"
+          height="18"
+          fill="var(--color-cr)"
+          transform="rotate(6 354 325)"
+        />
+        <g fill="var(--color-cr)">
           <rect x="366" y="40" width="4" height="60" />
           <rect x="374" y="40" width="9" height="60" />
           <rect x="387" y="40" width="3" height="60" />
           <rect x="394" y="40" width="6" height="60" />
         </g>
-        <g fill="var(--ac)">
+        <g fill="var(--color-ac)">
           <rect x="0" y="250" width="34" height="6" />
           <rect x="0" y="262" width="22" height="6" />
         </g>
