@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import { useUiStore, type LoadingReason } from '@/store/useUiStore'
 
@@ -44,8 +44,9 @@ export function LoadingScreen() {
     void Promise.race([ready, wait(MAX_LOADING_MS)]).then(() => hideLoading(0))
   }, [hideLoading])
 
-  // In-app navigation: a new page, or a jump to a #section.
-  useEffect(() => {
+  // In-app navigation: a new page, or a jump to a #section. A layout effect runs before the browser
+  // paints the new route, so the overlay is already up and the new page never flashes first.
+  useLayoutEffect(() => {
     const prev = previous.current
     previous.current = { pathname, hash }
     if (prev.pathname === pathname && prev.hash === hash) return
@@ -96,7 +97,9 @@ export function LoadingScreen() {
           role="status"
           aria-live="polite"
           className="fixed inset-0 z-70 grid place-items-center bg-bk text-cr"
-          initial={loading === 'boot' ? { opacity: 1 } : { opacity: 0 }}
+          // Only links to other sites fade in (the current page is still the one on screen);
+          // everything else covers the page from the very first frame.
+          initial={loading === 'external' ? { opacity: 0 } : { opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: '-4%' }}
           transition={{ duration: loading === 'boot' ? 0.35 : 0.2, ease: 'easeInOut' }}
