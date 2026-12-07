@@ -1,4 +1,4 @@
-.PHONY: help install run build preview lint format typecheck clean
+.PHONY: help install run build preview lint format typecheck clean comments
 
 help:
 	@echo "make install    - install dependencies"
@@ -9,6 +9,7 @@ help:
 	@echo "make format     - rapikan kode dengan prettier"
 	@echo "make typecheck  - cek tipe typescript"
 	@echo "make clean      - hapus dist/"
+	@echo "make comments   - coba ambil komentar YouTube ke comments.json (butuh YOUTUBE_API_KEY di env)"
 
 node_modules: package.json package-lock.json
 	npm install
@@ -36,3 +37,7 @@ typecheck: node_modules
 
 clean:
 	rm -rf dist
+
+# Needs YOUTUBE_API_KEY in the shell environment, e.g. `YOUTUBE_API_KEY=... make comments`.
+comments:
+	python3 scripts/fetch_youtube_comments.py --out comments.json

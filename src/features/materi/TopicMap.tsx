@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { TOPIC_MAP, type TopicLevel } from '@/data/topics'
+import { TOPIC_MAP, type TopicLevel } from '@/features/materi/topics'
 
 const CELL_CLASS: Record<TopicLevel, string> = { 0: 'bg-ln', 1: 'bg-ac', 2: 'bg-cr' }
 

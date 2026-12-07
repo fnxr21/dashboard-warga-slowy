@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { Crumb } from '@/components/ui/Crumb'
 
 interface PageTitleProps {
   crumb: string
@@ -17,7 +18,7 @@ export function PageTitle({ crumb, title, accent, children }: PageTitleProps) {
     <section className="py-8 lg:py-12">
       <div className="container-site grid items-end gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-6">
         <div className="@container">
-          <div className="mb-3.5 label text-ac">↘ {crumb}</div>
+          <Crumb>{crumb}</Crumb>
           <h1
             className="headline text-[length:min(clamp(56px,12vw,160px),calc(100cqi/(var(--title-chars)*0.5)))]"
             style={titleStyle}

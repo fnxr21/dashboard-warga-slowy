@@ -13,6 +13,7 @@
   --eb-foreground: #dadada;
   --eb-white: #b3b9b8;
   --eb-green: #8ccf7e;
+  --eb-red: #e57474;
 }
 
 @theme inline {
@@ -28,6 +29,8 @@
   --color-acid: var(--eb-green);
   --color-steel: var(--eb-bright-black);
   --color-dust: var(--eb-white);
+  /* YouTube marks: the channel icon and comment like hearts. */
+  --color-red: var(--eb-red);
 
   --font-sans: Archivo, system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
@@ -90,7 +93,7 @@
 
 /* Poster headline. Tight leading means the inline hit box overflows, so never stack it over links. */
 @utility headline {
-  @apply m-0 font-display leading-[0.88] font-normal tracking-[-0.01em] uppercase;
+  @apply m-0 font-display leading-[0.96] font-normal tracking-[-0.01em] wrap-break-word uppercase;
 }
 /* Uppercase mono label */
 @utility label {

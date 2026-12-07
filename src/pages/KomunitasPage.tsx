@@ -1,9 +1,11 @@
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
-import { PageTitle } from '@/components/PageTitle'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { Crumb } from '@/components/ui/Crumb'
+import { NumberedList, type NumberedItem } from '@/components/ui/NumberedList'
+import { PageTitle } from '@/components/ui/PageTitle'
 import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
+import { SPLIT_GRID } from '@/lib/layout'
 
 const PLATFORMS = [
   {
@@ -39,7 +41,7 @@ const PLATFORMS = [
   },
 ]
 
-const JOIN_STEPS: ReadonlyArray<{ title: string; body: ReactNode }> = [
+const JOIN_STEPS: readonly NumberedItem[] = [
   {
     title: 'Masuk Discord',
     body: (
@@ -122,31 +124,23 @@ export default function KomunitasPage() {
         </div>
       </Section>
 
-      <Section inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
+      <Section inner={SPLIT_GRID}>
         <PosterHeading>
           Cara jadi
           <br />
           <span className="text-ac">warga</span>
         </PosterHeading>
-        <ol className="num-list">
-          {JOIN_STEPS.map((s) => (
-            <li key={s.title}>
-              <div>
-                <h3 className="mt-0 mb-1 font-mono text-[15px] font-bold uppercase">{s.title}</h3>
-                <p className="m-0 text-[15px] text-mu">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <NumberedList items={JOIN_STEPS} />
       </Section>
 
       <Section
         className="bg-acid text-ink"
-        inner="grid items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+        inner="grid items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12"
       >
-        <div>
-          <div className="mb-3 label">↘ Belajar bareng</div>
-          <h2 className="headline text-[clamp(48px,7vw,96px)]">
+        {/* "KETINGGALAN" is ~5em wide; capping by the column keeps it out of the paragraph column. */}
+        <div className="@container">
+          <Crumb accent={false}>Belajar bareng</Crumb>
+          <h2 className="headline text-[length:min(clamp(48px,7vw,96px),17cqi)]">
             Ketinggalan
             <br />
             live?

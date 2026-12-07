@@ -1,12 +1,13 @@
 import { Link } from 'react-router'
-import { ProcessSteps } from '@/components/ProcessSteps'
-import { Stamp } from '@/components/Stamp'
-import { TopicMap } from '@/components/TopicMap'
 import { ButtonLink, ButtonRow } from '@/components/ui/ButtonLink'
+import { CtaSection } from '@/components/ui/CtaSection'
 import { PosterHeading, Section } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
-import { STACK } from '@/data/stack'
+import { ProcessSteps } from '@/features/home/ProcessSteps'
+import { STACK } from '@/features/home/stack'
+import { TopicMap } from '@/features/materi/TopicMap'
+import { SPLIT_GRID } from '@/lib/layout'
 
 export default function HomePage() {
   return (
@@ -55,7 +56,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Section inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
+      <Section inner={SPLIT_GRID}>
         <div>
           <PosterHeading>
             Catatan
@@ -97,12 +98,11 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section inner="grid items-end gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.55fr)]">
-        <h2 className="headline text-[clamp(54px,9vw,128px)]">
-          Ayo belajar<span className="block text-ac">bareng.</span>
-        </h2>
-        <Stamp href={LINKS.discord} lines={['Gabung', 'Discord']} />
-      </Section>
+      <CtaSection
+        title="Ayo belajar"
+        accent="bareng."
+        stamp={{ href: LINKS.discord, lines: ['Gabung', 'Discord'] }}
+      />
     </>
   )
 }

@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
-import { PageTitle } from '@/components/PageTitle'
-import { RepoRow } from '@/components/RepoRow'
-import { TopicMap } from '@/components/TopicMap'
+import { PageTitle } from '@/components/ui/PageTitle'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
-import { TAG_FILTERS } from '@/data/repos'
-import { useFilteredRepos } from '@/hooks/useFilteredRepos'
-import { useMateriStore } from '@/store/useMateriStore'
+import { RepoRow } from '@/features/materi/RepoRow'
+import { TAG_FILTERS } from '@/features/materi/repos'
+import { TopicMap } from '@/features/materi/TopicMap'
+import { useFilteredRepos } from '@/features/materi/useFilteredRepos'
+import { useMateriStore } from '@/features/materi/useMateriStore'
+import { YoutubeCommentsCard } from '@/features/youtube/YoutubeCommentsCard'
 
 const LEARNING_PATH: readonly ReactNode[] = [
   <>
@@ -45,8 +46,9 @@ export default function MateriPage() {
             <span className="text-ac">+</span>
           </div>
         </div>
-        {/* Tablet: map and path side by side under the list. Desktop: sticky sidebar. */}
-        <aside className="grid items-start gap-4 md:grid-cols-2 lg:sticky lg:top-4 lg:grid-cols-1">
+        {/* Tablet: map and path side by side, comments full width below. Desktop: one column.
+            Not sticky: with the comments card the sidebar is taller than the viewport. */}
+        <aside className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-1">
           <TopicMap />
           <div className="border border-ln p-4 sm:p-5.5">
             <h2 className="mt-0 mb-3 font-display text-[26px] font-normal uppercase">
@@ -60,6 +62,7 @@ export default function MateriPage() {
               ))}
             </ol>
           </div>
+          <YoutubeCommentsCard className="md:col-span-2 lg:col-span-1" />
         </aside>
       </Section>
     </>

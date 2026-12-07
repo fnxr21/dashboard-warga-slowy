@@ -1,10 +1,15 @@
-import clsx from 'clsx'
-import { PageTitle } from '@/components/PageTitle'
-import { Stamp } from '@/components/Stamp'
 import { ButtonLink, ButtonRow } from '@/components/ui/ButtonLink'
+import { Crumb } from '@/components/ui/Crumb'
+import { CtaSection } from '@/components/ui/CtaSection'
+import { NumberCardGrid, type NumberCardItem } from '@/components/ui/NumberCardGrid'
+import { PageTitle } from '@/components/ui/PageTitle'
 import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
+import { ModeratorSection } from '@/features/people/ModeratorSection'
+import { FOUNDER, githubAvatar } from '@/features/people/people'
+
+const FOUNDER_PHOTO_SIZE = 460
 
 const FACTS = [
   { value: '37', label: 'Repositori publik di GitHub' },
@@ -18,7 +23,7 @@ const APPROACHES = [
   { title: 'Slowy', text: 'Pelan, tapi paham sampai ke mesin.' },
 ] as const
 
-const VALUES = [
+const VALUES: readonly NumberCardItem[] = [
   {
     title: 'Misi',
     text: 'Membuat ilmu pemrograman, termasuk topik tingkat rendah yang jarang dibahas dalam bahasa Indonesia, bisa dipelajari siapa saja.',
@@ -111,15 +116,15 @@ export default function TentangPage() {
         </div>
       </Section>
 
-      <Section inner="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-        <div className="relative mx-auto grid aspect-square w-full max-w-90 place-items-center bg-ac md:max-w-105">
+      <Section inner="grid items-center gap-10 md:grid-cols-2 lg:gap-14">
+        <div className="relative mx-auto grid aspect-square w-full max-w-110 place-items-center bg-ac md:max-w-110">
           <span className="absolute top-4.5 -left-2 -rotate-6 bg-cr px-3.5 py-1.5 label text-bk sm:-left-3">
             Pendiri & pengajar
           </span>
-          <TerminalBadge />
+          <FounderMonitor />
         </div>
         <div>
-          <div className="mb-3.5 label text-ac">↘ Kreator</div>
+          <Crumb>Kreator</Crumb>
           <h2 className="headline text-[clamp(48px,7vw,96px)]">
             Arfy
             <br />
@@ -146,71 +151,59 @@ export default function TentangPage() {
         </div>
       </Section>
 
-      <Section>
-        <SectionHeading>Yang kita pegang</SectionHeading>
-        <div className="grid gap-4 md:grid-cols-3">
-          {VALUES.map((v, i) => (
-            <div
-              key={v.title}
-              className={clsx(
-                'flex flex-col gap-2.5 border p-5 sm:p-6',
-                v.highlight ? 'border-acid bg-acid text-ink' : 'border-ln',
-              )}
-            >
-              <span
-                className={clsx(
-                  'font-display text-[56px]/none',
-                  v.highlight ? 'text-ink' : 'text-ac',
-                )}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="m-0 font-mono text-lg font-bold uppercase">{v.title}</h3>
-              <p className={clsx('m-0', v.highlight ? 'text-ink' : 'text-mu')}>{v.text}</p>
-            </div>
-          ))}
-        </div>
+      <Section id="moderator">
+        <ModeratorSection />
       </Section>
 
-      <Section inner="grid items-end gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.55fr)]">
-        <div>
-          <div className="mb-3.5 label text-ac">↘ Digerakkan oleh komunitas</div>
-          <h2 className="headline text-[clamp(54px,9vw,128px)]">
-            Kamu juga
-            <br />
-            <span className="text-ac">bagian.</span>
-          </h2>
-          <p className="mt-4.5 mb-0 max-w-[34em] text-mu">
-            Warga Slowy tumbuh dari orang-orang yang menonton, bertanya, memperbaiki typo, dan
-            membagikan materi ke temannya. Setiap kontribusi kecil membuat ruang belajar ini lebih
-            baik.
-          </p>
-        </div>
-        <Stamp href={ROUTES.kontribusi} lines={['Ikut', 'kontribusi']} />
+      <Section>
+        <SectionHeading>Yang kita pegang</SectionHeading>
+        <NumberCardGrid items={VALUES} />
       </Section>
+
+      <CtaSection
+        crumb="Digerakkan oleh komunitas"
+        title="Kamu juga"
+        accent="bagian."
+        stamp={{ href: ROUTES.kontribusi, lines: ['Ikut', 'kontribusi'] }}
+      >
+        Warga Slowy tumbuh dari orang-orang yang menonton, bertanya, memperbaiki typo, dan
+        membagikan materi ke temannya. Setiap kontribusi kecil membuat ruang belajar ini lebih baik.
+      </CtaSection>
     </>
   )
 }
 
-function TerminalBadge() {
-  const text = { fontFamily: 'Space Mono,monospace', fontSize: 13, fontWeight: 700 }
+/** The terminal-monitor illustration with the founder's GitHub photo on its screen. */
+function FounderMonitor() {
   return (
-    <svg className="h-auto w-[70%]" viewBox="0 0 200 200" aria-hidden="true">
-      <rect x="30" y="40" width="140" height="110" fill="var(--color-ink)" />
-      <rect x="30" y="40" width="140" height="18" fill="var(--color-steel)" />
-      <rect x="38" y="45" width="8" height="8" fill="var(--color-acid)" />
-      <rect x="50" y="45" width="8" height="8" fill="var(--color-paper)" />
-      <text x="42" y="86" fill="var(--color-acid)" {...text}>
-        $ whoami
-      </text>
-      <text x="42" y="108" fill="var(--color-paper)" {...text}>
-        arfy-slowy
-      </text>
-      <text x="42" y="132" fill="var(--color-acid)" {...text}>
-        $ █
-      </text>
-      <rect x="80" y="150" width="40" height="14" fill="var(--color-ink)" />
-      <rect x="56" y="164" width="88" height="8" fill="var(--color-ink)" />
-    </svg>
+    <div className="mt-8 w-[86%]">
+      {/* viewBox hugs the monitor (no empty margin), so the width class sets its real size. */}
+      <svg className="block h-auto w-full" viewBox="26 36 148 150" role="img">
+        <title>{`Foto profil ${FOUNDER.name}`}</title>
+        <defs>
+          <clipPath id="founder-photo">
+            <circle cx="100" cy="107" r="40" />
+          </clipPath>
+        </defs>
+        {/* Monitor body; the ink frame around the screen is the bezel. */}
+        <rect x="30" y="40" width="140" height="120" fill="var(--color-ink)" />
+        <rect x="37" y="46" width="126" height="12" fill="var(--color-steel)" />
+        <rect x="42" y="48" width="8" height="8" fill="var(--color-acid)" />
+        <rect x="54" y="48" width="8" height="8" fill="var(--color-paper)" />
+        <rect x="37" y="62" width="126" height="90" fill="var(--color-bk2)" />
+        {/* The whole GitHub photo, uncropped, inside a circle centred on the screen. */}
+        <image
+          href={githubAvatar(FOUNDER.avatarUrl, FOUNDER_PHOTO_SIZE)}
+          x="60"
+          y="67"
+          width="80"
+          height="80"
+          clipPath="url(#founder-photo)"
+        />
+        <circle cx="100" cy="107" r="40" fill="none" stroke="var(--color-acid)" strokeWidth="2" />
+        <rect x="80" y="160" width="40" height="14" fill="var(--color-ink)" />
+        <rect x="56" y="174" width="88" height="8" fill="var(--color-ink)" />
+      </svg>
+    </div>
   )
 }

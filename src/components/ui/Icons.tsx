@@ -79,9 +79,17 @@ const SOCIAL_PATHS: Record<SocialKey, ReactNode> = {
   ),
 }
 
-export function SocialIcon({ name }: { name: SocialKey }) {
+export function SocialIcon({
+  name,
+  size = 20,
+  className,
+}: {
+  name: SocialKey
+  size?: number
+  className?: string
+}) {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       {SOCIAL_PATHS[name]}
     </svg>
   )

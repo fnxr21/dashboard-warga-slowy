@@ -4,6 +4,7 @@ export const LINKS = {
   threads: 'https://www.threads.com/@arfy.slowy',
   github: 'https://github.com/WargaSlowy',
   githubRepos: 'https://github.com/orgs/WargaSlowy/repositories',
+  githubPeople: 'https://github.com/orgs/WargaSlowy/people',
   portfolio: 'https://slowy-portofolio-website.vercel.app/',
   discord: 'https://discord.gg/2nttUSj63W',
 } as const
