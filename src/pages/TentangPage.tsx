@@ -196,21 +196,21 @@ function TerminalBadge() {
   const text = { fontFamily: 'Space Mono,monospace', fontSize: 13, fontWeight: 700 }
   return (
     <svg className="h-auto w-[70%]" viewBox="0 0 200 200" aria-hidden="true">
-      <rect x="30" y="40" width="140" height="110" fill="#0e0e0c" />
-      <rect x="30" y="40" width="140" height="18" fill="#2a2a26" />
-      <rect x="38" y="45" width="8" height="8" fill="#8fd400" />
-      <rect x="50" y="45" width="8" height="8" fill="#e6e1d3" />
-      <text x="42" y="86" fill="#8fd400" {...text}>
+      <rect x="30" y="40" width="140" height="110" fill="var(--color-ink)" />
+      <rect x="30" y="40" width="140" height="18" fill="var(--color-steel)" />
+      <rect x="38" y="45" width="8" height="8" fill="var(--color-acid)" />
+      <rect x="50" y="45" width="8" height="8" fill="var(--color-paper)" />
+      <text x="42" y="86" fill="var(--color-acid)" {...text}>
         $ whoami
       </text>
-      <text x="42" y="108" fill="#e6e1d3" {...text}>
+      <text x="42" y="108" fill="var(--color-paper)" {...text}>
         arfy-slowy
       </text>
-      <text x="42" y="132" fill="#8fd400" {...text}>
+      <text x="42" y="132" fill="var(--color-acid)" {...text}>
         $ █
       </text>
-      <rect x="80" y="150" width="40" height="14" fill="#0e0e0c" />
-      <rect x="56" y="164" width="88" height="8" fill="#0e0e0c" />
+      <rect x="80" y="150" width="40" height="14" fill="var(--color-ink)" />
+      <rect x="56" y="164" width="88" height="8" fill="var(--color-ink)" />
     </svg>
   )
 }

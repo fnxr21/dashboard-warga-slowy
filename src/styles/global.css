@@ -1,51 +1,33 @@
 /* VOICE: brutalis, lantang, mentah — poster punk untuk komunitas ngoprek.
-   COLOUR and TYPE: hitam #0e0e0c, krem #e6e1d3, hijau asam #8fd400; Anton + Space Mono + Archivo. */
+   COLOUR: Everblush (github.com/Everblush), dark only; TYPE: Anton + Space Mono + Archivo. */
 @import 'tailwindcss';
 
-/* Raw palette; flipped for light mode below. Components only use the theme tokens. */
+/* Everblush palette. Components only use the theme tokens below, never these directly. */
 :root {
   color-scheme: dark;
-  --bk: #0e0e0c;
-  --bk2: #171715;
-  --cr: #e6e1d3;
-  --ac: #8fd400;
-  --ln: #3a3a35;
-  --mu: #a19d90;
-}
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bk: #e6e1d3;
-  --bk2: #d9d3c2;
-  --cr: #0e0e0c;
-  --ac: #5f9300;
-  --ln: #b5ae9b;
-  --mu: #4d4a42;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    color-scheme: light;
-    --bk: #e6e1d3;
-    --bk2: #d9d3c2;
-    --cr: #0e0e0c;
-    --ac: #5f9300;
-    --ln: #b5ae9b;
-    --mu: #4d4a42;
-  }
+  --eb-background: #141b1e;
+  --eb-contrast: #161d1f;
+  --eb-black: #232a2d;
+  --eb-bright-black: #2d3437;
+  --eb-comment: #404749;
+  --eb-foreground: #dadada;
+  --eb-white: #b3b9b8;
+  --eb-green: #8ccf7e;
 }
 
 @theme inline {
-  --color-bk: var(--bk);
-  --color-bk2: var(--bk2);
-  --color-cr: var(--cr);
-  --color-ac: var(--ac);
-  --color-ln: var(--ln);
-  --color-mu: var(--mu);
-  /* Fixed ink that stays dark on acid-green / cream blocks in both themes. */
-  --color-ink: #0e0e0c;
-  --color-paper: #e6e1d3;
-  --color-acid: #8fd400;
-  --color-steel: #3a3a35;
-  --color-dust: #a19d90;
+  --color-bk: var(--eb-background);
+  --color-bk2: var(--eb-black);
+  --color-cr: var(--eb-foreground);
+  --color-ac: var(--eb-green);
+  --color-ln: var(--eb-comment);
+  --color-mu: var(--eb-white);
+  /* Text and fills on green / foreground blocks, plus the always-dark terminal. */
+  --color-ink: var(--eb-background);
+  --color-paper: var(--eb-foreground);
+  --color-acid: var(--eb-green);
+  --color-steel: var(--eb-bright-black);
+  --color-dust: var(--eb-white);
 
   --font-sans: Archivo, system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
