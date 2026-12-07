@@ -25,17 +25,12 @@ export function Header() {
     // Stacked above <main>: the hero headline's inline hit box reaches up into the nav.
     <header className="relative z-10">
       <div className="container-site">
-        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-ln py-3 label sm:gap-3 md:grid-cols-[1fr_auto] md:py-4.5 lg:grid-cols-4">
+        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-ln py-3 label sm:gap-3 md:grid-cols-[1fr_auto] md:py-4.5 lg:grid-cols-3">
           <Brand onClick={closeNav} />
           <span className="hidden lg:block">
             Komunitas belajar
             <br />
             Software engineering
-          </span>
-          <span className="hidden lg:block">
-            Berbasis di
-            <br />
-            Indonesia
           </span>
           <span className="text-right">
             <a
