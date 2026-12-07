@@ -96,7 +96,15 @@ export function ArrowUpRight({ className }: { className?: string }) {
 }
 
 export function Logo({ size = 34 }: { size?: number }) {
-  return <img src="/logo.svg" width={size} height={size} alt="" className="block shrink-0" />
+  return (
+    <img
+      src="/wargaslowy_banner.png"
+      width={size}
+      height={size}
+      alt=""
+      className="block shrink-0"
+    />
+  )
 }
 
 export function MenuIcon({ open }: { open: boolean }) {
