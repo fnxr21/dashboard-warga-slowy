@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Logo } from '@/components/Icons'
+import { Logo } from '@/components/ui/Icons'
 import { ROUTES } from '@/data/nav'
 
 export function Brand({ onClick }: { onClick?: () => void }) {

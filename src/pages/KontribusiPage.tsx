@@ -1,6 +1,10 @@
-import { PageTitle } from '@/components/PageTitle'
-import { Terminal, type TerminalLine } from '@/components/Terminal'
+import { NumberCardGrid } from '@/components/ui/NumberCardGrid'
+import { NumberedList, type NumberedItem } from '@/components/ui/NumberedList'
+import { PageTitle } from '@/components/ui/PageTitle'
 import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
+import { Terminal, type TerminalLine } from '@/components/ui/Terminal'
+import { PeopleSection } from '@/features/people/PeopleSection'
+import { SPLIT_GRID } from '@/lib/layout'
 
 const WAYS = [
   {
@@ -31,24 +35,24 @@ const PR_COMMANDS: readonly TerminalLine[] = [
   { kind: 'comment', text: 'buka pull request ke WargaSlowy/tutorial-rust' },
 ]
 
-const GUIDELINES = [
+const GUIDELINES: readonly NumberedItem[] = [
   {
     title: 'Sopan dan sabar',
-    text: 'Semua orang pernah jadi pemula. Jawab pertanyaan dengan ramah, tanpa merendahkan.',
+    body: 'Semua orang pernah jadi pemula. Jawab pertanyaan dengan ramah, tanpa merendahkan.',
   },
   {
     title: 'Bertanya dengan konteks',
-    text: 'Sertakan kode, pesan error, dan apa yang sudah kamu coba. Orang lain jadi lebih mudah membantu.',
+    body: 'Sertakan kode, pesan error, dan apa yang sudah kamu coba. Orang lain jadi lebih mudah membantu.',
   },
   {
     title: 'Hargai karya orang',
-    text: 'Cantumkan sumber saat memakai kode atau materi orang lain.',
+    body: 'Cantumkan sumber saat memakai kode atau materi orang lain.',
   },
   {
     title: 'Tanpa spam & SARA',
-    text: 'Fokus pada belajar. Promosi berlebihan dan ujaran kebencian tidak diterima.',
+    body: 'Fokus pada belajar. Promosi berlebihan dan ujaran kebencian tidak diterima.',
   },
-] as const
+]
 
 export default function KontribusiPage() {
   return (
@@ -60,17 +64,11 @@ export default function KontribusiPage() {
 
       <Section>
         <SectionHeading>Cara membantu</SectionHeading>
-        <div className="grid gap-4 md:grid-cols-3">
-          {WAYS.map((w, i) => (
-            <div key={w.title} className="border border-ln p-5 sm:p-6">
-              <span className="font-display text-[56px]/none text-ac">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 mb-1.5 font-mono text-[17px] font-bold uppercase">{w.title}</h3>
-              <p className="m-0 text-mu">{w.text}</p>
-            </div>
-          ))}
-        </div>
+        <NumberCardGrid items={WAYS} />
+      </Section>
+
+      <Section id="people">
+        <PeopleSection />
       </Section>
 
       <Section
@@ -94,25 +92,13 @@ export default function KontribusiPage() {
         <Terminal title="alur kontribusi" lines={PR_COMMANDS} />
       </Section>
 
-      <Section
-        id="pedoman"
-        inner="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12"
-      >
+      <Section id="pedoman" inner={SPLIT_GRID}>
         <PosterHeading>
           Pedoman
           <br />
           <span className="text-ac">warga</span>
         </PosterHeading>
-        <ol className="num-list">
-          {GUIDELINES.map((g) => (
-            <li key={g.title}>
-              <div>
-                <h3 className="mt-0 mb-1 font-mono text-[15px] font-bold uppercase">{g.title}</h3>
-                <p className="m-0 text-[15px] text-mu">{g.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <NumberedList items={GUIDELINES} />
       </Section>
     </>
   )

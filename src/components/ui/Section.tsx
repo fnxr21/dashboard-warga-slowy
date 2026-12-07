@@ -22,15 +22,19 @@ export function Section({ className, inner, id, children }: SectionProps) {
 /** Small mono heading followed by a hairline that fills the rest of the row. */
 export function SectionHeading({
   className,
+  count,
   children,
 }: {
   className?: string
+  /** Shown after the title as "· n", e.g. the number of people listed. */
+  count?: number
   children: ReactNode
 }) {
   return (
     <div className="mb-4.5 flex items-center gap-3.5 after:flex-1 after:border-t after:border-ln after:content-['']">
       <h2 className={clsx('m-0 font-mono text-base font-bold uppercase sm:text-lg', className)}>
         {children}
+        {count !== undefined && <span className="text-ac"> · {count}</span>}
       </h2>
     </div>
   )

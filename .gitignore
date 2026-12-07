@@ -41,3 +41,6 @@ secrets/
 # --- claude-secure: local only, not committed ---
 .claude/
 CLAUDE.md
+
+# local output of `make comments` (the site reads comments.json from the `data` branch)
+/comments.json

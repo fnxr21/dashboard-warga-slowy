@@ -1,4 +1,4 @@
-import { SocialIcon } from '@/components/Icons'
+import { SocialIcon } from '@/components/ui/Icons'
 import { SmartLink } from '@/components/ui/SmartLink'
 import { LINKS, SOCIALS } from '@/data/links'
 import { ROUTES } from '@/data/nav'

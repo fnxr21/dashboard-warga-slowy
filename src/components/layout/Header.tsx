@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { useEffect } from 'react'
 import { NavLink } from 'react-router'
-import { MenuIcon, SocialIcon } from '@/components/Icons'
+import { MenuIcon, SocialIcon } from '@/components/ui/Icons'
 import { LINKS } from '@/data/links'
 import { NAV_ITEMS } from '@/data/nav'
 import { useUiStore } from '@/store/useUiStore'

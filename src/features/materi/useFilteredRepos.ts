@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { ALL_TAG, REPOS } from '@/data/repos'
-import { useMateriStore } from '@/store/useMateriStore'
+import { ALL_TAG, REPOS } from '@/features/materi/repos'
+import { useMateriStore } from '@/features/materi/useMateriStore'
 
 export function useFilteredRepos() {
   const tag = useMateriStore((s) => s.tag)

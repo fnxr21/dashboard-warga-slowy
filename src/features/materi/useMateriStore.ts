@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { ALL_TAG, TAG_FILTERS, type TagFilter } from '@/data/repos'
+import { ALL_TAG, TAG_FILTERS, type TagFilter } from '@/features/materi/repos'
 
 interface MateriState {
   tag: TagFilter

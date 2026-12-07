@@ -1,0 +1,50 @@
+# Refreshes the top comments of @arfyslowy's latest videos and commits them to the `data` branch,
+# which the site reads from raw.githubusercontent.com. Needs the repository secret YOUTUBE_API_KEY.
+# Scheduled runs only fire once this file is on the default branch (main).
+name: YouTube comments
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours, off the hour to avoid the busy top-of-hour queue
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-comments
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data
+            git worktree add -B data data-out origin/data
+          else
+            git worktree add --orphan -b data data-out
+          fi
+
+      - name: Fetch comments
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/fetch_youtube_comments.py --out data-out/comments.json
+
+      - name: Commit and push
+        working-directory: data-out
+        run: |
+          git add comments.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898583+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(data): update youtube comments'
+          git push origin data

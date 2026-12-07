@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { PageTitle } from '@/components/PageTitle'
+import { PageTitle } from '@/components/ui/PageTitle'
 import { ROUTES } from '@/data/nav'
 
 export default function NotFoundPage() {
