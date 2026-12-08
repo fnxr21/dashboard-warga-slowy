@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { PageTitle } from '@/components/ui/PageTitle'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
@@ -8,24 +7,6 @@ import { TopicMap } from '@/features/materi/TopicMap'
 import { useFilteredRepos } from '@/features/materi/useFilteredRepos'
 import { useMateriStore } from '@/features/materi/useMateriStore'
 import { YoutubeCommentsCard } from '@/features/youtube/YoutubeCommentsCard'
-
-const LEARNING_PATH: readonly ReactNode[] = [
-  <>
-    <code>tutorial-python</code> untuk dasar logika pemrograman.
-  </>,
-  <>
-    <code>tutorial-java</code> atau <code>tutorial-rust</code> untuk tipe data dan memori.
-  </>,
-  <>
-    <code>materi-arsitektur-komputer</code> untuk paham mesinnya.
-  </>,
-  <>
-    <code>tutorial-assembly-aarch64</code> untuk bicara langsung ke CPU.
-  </>,
-  <>
-    <code>enya</code> dan <code>belajar-container</code> untuk ngoprek sistem.
-  </>,
-]
 
 export default function MateriPage() {
   return (
@@ -46,23 +27,11 @@ export default function MateriPage() {
             <span className="text-ac">+</span>
           </div>
         </div>
-        {/* Tablet: map and path side by side, comments full width below. Desktop: one column.
-            Not sticky: with the comments card the sidebar is taller than the viewport. */}
-        <aside className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-1">
+        {/* Single column: the map, then the comments card. Not sticky, because with the comments
+            the sidebar is taller than the viewport. */}
+        <aside className="grid items-start gap-4">
           <TopicMap />
-          <div className="border border-ln p-4 sm:p-5.5">
-            <h2 className="mt-0 mb-3 font-display text-[26px] font-normal uppercase">
-              Urutan yang disarankan
-            </h2>
-            <ol className="m-0 list-decimal pl-5.5 marker:font-bold marker:text-ac">
-              {LEARNING_PATH.map((step, i) => (
-                <li key={i} className="my-1.5">
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <YoutubeCommentsCard className="md:col-span-2 lg:col-span-1" />
+          <YoutubeCommentsCard />
         </aside>
       </Section>
     </>
