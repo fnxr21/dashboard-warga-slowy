@@ -28,19 +28,59 @@ export const FOUNDER: Person = {
   profileUrl: 'https://github.com/slowy07',
 }
 
-export interface Moderator extends Person {
+/** A GitHub profile shown as a card on the Tentang page, with a short role label. */
+export interface CommunityProfile extends Person {
   /** Short role label shown under the name. */
   role: string
 }
 
 /** Community moderators, shown on the Tentang page. Add new moderators here. */
-export const MODERATORS: readonly Moderator[] = [
+export const MODERATORS: readonly CommunityProfile[] = [
   {
     login: 'fnxr21',
     name: 'Fandi',
     role: 'Moderator',
     avatarUrl: 'https://avatars.githubusercontent.com/u/103301177?v=4',
     profileUrl: 'https://github.com/fnxr21',
+  },
+  {
+    login: 'MMADUs',
+    name: 'Muhammad Nizwa',
+    role: 'Moderator',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/143238220?v=4',
+    profileUrl: 'https://github.com/MMADUs',
+  },
+  {
+    login: 'nongpal',
+    name: 'Nongpal',
+    role: 'Moderator',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/143192751?v=4',
+    profileUrl: 'https://github.com/nongpal',
+  },
+  {
+    login: '0xFA99',
+    name: 'Fajar',
+    role: 'Moderator',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/81978913?v=4',
+    profileUrl: 'https://github.com/0xFA99',
+  },
+]
+
+/** Partner communities, shown on the Tentang page below the moderators. */
+export const PARTNERS: readonly CommunityProfile[] = [
+  {
+    login: 'webprogrammingunpas',
+    name: 'WPU',
+    role: 'Partner',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/49673232?v=4',
+    profileUrl: 'https://github.com/webprogrammingunpas',
+  },
+  {
+    login: 'kelasterbuka',
+    name: 'Kelas Terbuka',
+    role: 'Partner',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/36947813?v=4',
+    profileUrl: 'https://github.com/kelasterbuka',
   },
 ]
 

@@ -23,15 +23,23 @@ export function Section({ className, inner, id, children }: SectionProps) {
 export function SectionHeading({
   className,
   count,
+  centered = false,
   children,
 }: {
   className?: string
   /** Shown after the title as "· n", e.g. the number of people listed. */
   count?: number
+  /** Puts the title in the middle with a hairline on both sides. */
+  centered?: boolean
   children: ReactNode
 }) {
   return (
-    <div className="mb-4.5 flex items-center gap-3.5 after:flex-1 after:border-t after:border-ln after:content-['']">
+    <div
+      className={clsx(
+        "mb-4.5 flex items-center gap-3.5 after:flex-1 after:border-t after:border-ln after:content-['']",
+        centered && "before:flex-1 before:border-t before:border-ln before:content-['']",
+      )}
+    >
       <h2 className={clsx('m-0 font-mono text-base font-bold uppercase sm:text-lg', className)}>
         {children}
         {count !== undefined && <span className="text-ac"> · {count}</span>}
