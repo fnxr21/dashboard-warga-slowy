@@ -1,4 +1,3 @@
-import clsx from 'clsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SocialIcon } from '@/components/ui/Icons'
 import type { YoutubeComment } from '@/features/youtube/comments'
@@ -18,7 +17,7 @@ const formatDate = (iso: string) => dateFormat.format(new Date(iso))
  * Comments from the latest videos as one newest-first list. Renders 20 at a time and adds the
  * next 20 when the reader scrolls to the end of the list. Hidden until data loads.
  */
-export function YoutubeCommentsCard({ className }: { className?: string }) {
+export function YoutubeCommentsCard() {
   const data = useYoutubeCommentsStore((s) => s.data)
   const load = useYoutubeCommentsStore((s) => s.load)
   const [visible, setVisible] = useState(PAGE_SIZE)
@@ -56,10 +55,7 @@ export function YoutubeCommentsCard({ className }: { className?: string }) {
   if (comments.length === 0) return null
 
   return (
-    <section
-      className={clsx('border border-ln p-4 sm:p-5.5', className)}
-      aria-labelledby="yt-comments-title"
-    >
+    <section className="border border-ln p-4 sm:p-5.5" aria-labelledby="yt-comments-title">
       <h2
         id="yt-comments-title"
         className="mt-0 mb-3 flex items-center gap-2 font-display text-[26px] font-normal uppercase"

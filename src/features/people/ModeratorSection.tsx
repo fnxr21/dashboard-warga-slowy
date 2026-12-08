@@ -24,7 +24,7 @@ function ModeratorCard({ moderator }: { moderator: Moderator }) {
     <li>
       <a
         href={moderator.profileUrl}
-        aria-label={`${moderator.name} (@${moderator.login}) di GitHub`}
+        title={`${moderator.name} (@${moderator.login}) di GitHub`}
         className="group flex h-full flex-col items-center gap-3 border border-ln p-4 text-center no-underline transition-colors duration-150 hover:border-acid sm:p-5"
       >
         <img
@@ -39,7 +39,9 @@ function ModeratorCard({ moderator }: { moderator: Moderator }) {
           <div className="truncate font-mono text-sm font-bold uppercase group-hover:text-ac">
             {moderator.name}
           </div>
-          <div className="truncate font-mono text-xs text-mu">@{moderator.login} ↗</div>
+          <div className="truncate font-mono text-xs text-mu">
+            @{moderator.login} <span aria-hidden="true">↗</span>
+          </div>
           <div className="mt-2 inline-block bg-acid px-2 py-0.5 label text-[11px] text-ink">
             {moderator.role}
           </div>
