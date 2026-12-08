@@ -6,8 +6,8 @@ import { PageTitle } from '@/components/ui/PageTitle'
 import { PosterHeading, Section, SectionHeading } from '@/components/ui/Section'
 import { LINKS } from '@/data/links'
 import { ROUTES } from '@/data/nav'
-import { ModeratorSection } from '@/features/people/ModeratorSection'
-import { FOUNDER, githubAvatar } from '@/features/people/people'
+import { ProfileSection } from '@/features/people/ProfileSection'
+import { FOUNDER, githubAvatar, MODERATORS, PARTNERS } from '@/features/people/people'
 
 const FOUNDER_PHOTO_SIZE = 460
 
@@ -152,7 +152,20 @@ export default function TentangPage() {
       </Section>
 
       <Section id="moderator">
-        <ModeratorSection />
+        <ProfileSection
+          title="Moderator"
+          description="Warga yang membantu menjaga komunitas tetap ramah dan tertata."
+          profiles={MODERATORS}
+        />
+      </Section>
+
+      <Section id="partner">
+        <ProfileSection
+          title="Partner komunitas"
+          description="Komunitas dan kanal belajar yang menjadi partner Warga Slowy."
+          profiles={PARTNERS}
+          centered
+        />
       </Section>
 
       <Section>

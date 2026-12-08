@@ -35,7 +35,7 @@ src/
   features/          satu folder per fitur: komponen, store, dan data milik fitur itu
     home/            ProcessSteps, daftar stack
     materi/          RepoRow, TopicMap, filter repositori (store + hook), data repo & topik
-    people/          People (anggota org GitHub) dan Moderator, beserta datanya
+    people/          People (anggota org GitHub), Moderator, dan Partner, beserta datanya
   data/              data lintas halaman: link sosial, navigasi
   lib/               helper kecil (format angka, kelas layout)
   pages/             satu file per halaman
@@ -45,6 +45,6 @@ public/              wargaslowy_banner.png (logo & favicon)
 manual/              file referensi lokal (desain asli), tidak ikut git
 ```
 
-### Menambah moderator
+### Menambah moderator atau partner
 
-Tambahkan satu entri di `MODERATORS` dalam `src/features/people/people.ts`.
+Tambahkan satu entri di `MODERATORS` atau `PARTNERS` dalam `src/features/people/people.ts`.
