@@ -1,18 +1,11 @@
 {
-  "updatedAt": "2026-12-12T09:30:56+00:00",
+  "updatedAt": "2026-12-13T04:22:18+00:00",
   "videos": [
     {
       "id": "pDHQZmfqLIw",
       "title": "Tutorial Rust Lanjutan",
       "publishedAt": "2026-11-25T06:21:37Z",
       "comments": [
-        {
-          "id": "UgxNFqL6dS3zr6xMtSF4AaABAg",
-          "author": "@roovqi",
-          "text": "akhirnya bisa tidur nyenyak malem ini mint",
-          "likeCount": 0,
-          "publishedAt": "2026-11-25T06:38:17Z"
-        },
         {
           "id": "UgyYL3ADpjLFjv7_kUJ4AaABAg",
           "author": "@imnotrezee",
@@ -21,11 +14,11 @@
           "publishedAt": "2026-11-26T10:44:06Z"
         },
         {
-          "id": "UgysJir9lsV-Ml7nVeZ4AaABAg",
-          "author": "@arsa0x",
-          "text": "Next min",
+          "id": "UgxNFqL6dS3zr6xMtSF4AaABAg",
+          "author": "@roovqi",
+          "text": "akhirnya bisa tidur nyenyak malem ini mint",
           "likeCount": 0,
-          "publishedAt": "2026-11-25T06:22:37Z"
+          "publishedAt": "2026-11-25T06:38:17Z"
         },
         {
           "id": "UgyfkNOoTJ6fCVb9zFN4AaABAg",
@@ -33,6 +26,13 @@
           "text": "akhirnya",
           "likeCount": 0,
           "publishedAt": "2026-11-25T08:17:27Z"
+        },
+        {
+          "id": "UgysJir9lsV-Ml7nVeZ4AaABAg",
+          "author": "@arsa0x",
+          "text": "Next min",
+          "likeCount": 0,
+          "publishedAt": "2026-11-25T06:22:37Z"
         },
         {
           "id": "Ugzfuu3i0NaSrc-6ged4AaABAg",
@@ -63,6 +63,13 @@
           "publishedAt": "2026-11-10T10:59:07Z"
         },
         {
+          "id": "UgxwQtAhfBjhpPzBhf94AaABAg",
+          "author": "@muh.alfinmasykurmuharram6864",
+          "text": "10 + hours????\nMaan, this guy is menace...",
+          "likeCount": 1,
+          "publishedAt": "2026-11-10T10:22:38Z"
+        },
+        {
           "id": "Ugzf48HIZ1CRuukeBBl4AaABAg",
           "author": "@muhammadnadhar4794",
           "text": "Waduh 10 jam , kirain kang Eko ternyata kang arfy 😂",
@@ -75,13 +82,6 @@
           "text": "ahhhh, obat tidur nih 😹",
           "likeCount": 0,
           "publishedAt": "2026-11-10T10:34:35Z"
-        },
-        {
-          "id": "UgxZDtDu3rEOcd2-sZx4AaABAg",
-          "author": "@coco4805",
-          "text": "the best❤",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T14:19:52Z"
         },
         {
           "id": "Ugw9koniukHoTkMRXd94AaABAg",
@@ -98,6 +98,13 @@
           "publishedAt": "2026-11-10T10:06:07Z"
         },
         {
+          "id": "UgxZDtDu3rEOcd2-sZx4AaABAg",
+          "author": "@coco4805",
+          "text": "the best❤",
+          "likeCount": 0,
+          "publishedAt": "2026-11-10T14:19:52Z"
+        },
+        {
           "id": "Ugwwz1VeQyPYDfixPYZ4AaABAg",
           "author": "@eusford",
           "text": "wareg tenan",
@@ -105,11 +112,11 @@
           "publishedAt": "2026-11-10T11:33:39Z"
         },
         {
-          "id": "UgxwQtAhfBjhpPzBhf94AaABAg",
-          "author": "@muh.alfinmasykurmuharram6864",
-          "text": "10 + hours????\nMaan, this guy is menace...",
-          "likeCount": 1,
-          "publishedAt": "2026-11-10T10:22:38Z"
+          "id": "UgwEPgVJHbvTSKL4U394AaABAg",
+          "author": "@alfisy123",
+          "text": "bang tolong buat oop juga",
+          "likeCount": 0,
+          "publishedAt": "2026-11-15T11:44:43Z"
         },
         {
           "id": "UgzJhM5acZB1rbJqB4R4AaABAg",
@@ -124,13 +131,6 @@
           "text": "10 jam?, bro kamu meremehkan kuota byu ku",
           "likeCount": 0,
           "publishedAt": "2026-11-10T10:29:43Z"
-        },
-        {
-          "id": "UgwEPgVJHbvTSKL4U394AaABAg",
-          "author": "@alfisy123",
-          "text": "bang tolong buat oop juga",
-          "likeCount": 0,
-          "publishedAt": "2026-11-15T11:44:43Z"
         },
         {
           "id": "Ugwie7HteJBpmQrySgd4AaABAg",
@@ -154,13 +154,6 @@
       "publishedAt": "2026-10-25T11:19:43Z",
       "comments": [
         {
-          "id": "Ugw4dBN85pan-f8T1Ph4AaABAg",
-          "author": "@OveerrFloowZoonee",
-          "text": "Wehh mantap, wkwkw semangT lH ini buat kernel.😂",
-          "likeCount": 0,
-          "publishedAt": "2026-10-25T16:11:17Z"
-        },
-        {
           "id": "UgwxW07D1xgAQMrUykJ4AaABAg",
           "author": "@sund4society",
           "text": "Omak, makin gacor kali wak, the next PZN 😁",
@@ -168,11 +161,18 @@
           "publishedAt": "2026-10-25T11:28:51Z"
         },
         {
-          "id": "UgwOaPXUpgb4l5zSdZR4AaABAg",
-          "author": "@BroByDefault",
-          "text": "Mantap",
+          "id": "Ugw4dBN85pan-f8T1Ph4AaABAg",
+          "author": "@OveerrFloowZoonee",
+          "text": "Wehh mantap, wkwkw semangT lH ini buat kernel.😂",
           "likeCount": 0,
-          "publishedAt": "2026-11-02T11:29:59Z"
+          "publishedAt": "2026-10-25T16:11:17Z"
+        },
+        {
+          "id": "UgxNabLUK24gsLCAS_F4AaABAg",
+          "author": "@denyr024",
+          "text": "Bang bikin tutorial cara membuat kernel",
+          "likeCount": 0,
+          "publishedAt": "2026-11-08T15:43:37Z"
         },
         {
           "id": "UgwQzt2j77hGxkvix3V4AaABAg",
@@ -182,11 +182,11 @@
           "publishedAt": "2026-10-26T05:28:25Z"
         },
         {
-          "id": "UgxNabLUK24gsLCAS_F4AaABAg",
-          "author": "@denyr024",
-          "text": "Bang bikin tutorial cara membuat kernel",
+          "id": "UgwOaPXUpgb4l5zSdZR4AaABAg",
+          "author": "@BroByDefault",
+          "text": "Mantap",
           "likeCount": 0,
-          "publishedAt": "2026-11-08T15:43:37Z"
+          "publishedAt": "2026-11-02T11:29:59Z"
         },
         {
           "id": "UgyK8rxOKc1dMaYt9Ql4AaABAg",
