@@ -1,6 +1,41 @@
 {
-  "updatedAt": "2026-12-26T05:49:31+00:00",
+  "updatedAt": "2026-12-26T21:46:13+00:00",
   "videos": [
+    {
+      "id": "OidXN3ZsiPk",
+      "title": "5 Optimasi C++ Wajib untuk Sistem Low Latency",
+      "publishedAt": "2026-12-26T13:38:51Z",
+      "comments": [
+        {
+          "id": "UgwDRLubZgtTcP0GVRx4AaABAg",
+          "author": "@neovecpp_",
+          "text": "lesgoo cik lagi butuh nih ilmu penting buat optimisasi sebuah simulasi rendering dan SIMD mungkin.",
+          "likeCount": 0,
+          "publishedAt": "2026-12-26T17:03:47Z"
+        },
+        {
+          "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
+          "author": "@relvinarsenio",
+          "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
+          "likeCount": 0,
+          "publishedAt": "2026-12-26T13:46:51Z"
+        },
+        {
+          "id": "UgwKsGPkVyf-AlU9isl4AaABAg",
+          "author": "@mnooraja",
+          "text": "materi daging seperti dan di tambah pakai bahasa indonesia\nlangsung join member guys",
+          "likeCount": 0,
+          "publishedAt": "2026-12-26T14:11:06Z"
+        },
+        {
+          "id": "Ugy6dYUVlH8RenarFCR4AaABAg",
+          "author": "@devennw",
+          "text": "makin gondrong makin mirip femboy bang😹",
+          "likeCount": 0,
+          "publishedAt": "2026-12-26T14:01:16Z"
+        }
+      ]
+    },
     {
       "id": "-C1-NwV3sEk",
       "title": "Tutorial Leafmap",
@@ -82,111 +117,6 @@
           "text": "Rustup",
           "likeCount": 0,
           "publishedAt": "2026-11-25T06:25:50Z"
-        }
-      ]
-    },
-    {
-      "id": "eTJsMWIAslk",
-      "title": "Tutorial Struktur Data & Algoritma",
-      "publishedAt": "2026-11-10T10:01:56Z",
-      "comments": [
-        {
-          "id": "Ugz4vnJaYocqL0nw7wN4AaABAg",
-          "author": "@Salahudinalayubi-wo3jq",
-          "text": "Mas, tolong buatkan contoh kasus dari sederhana sampai menengah bahasa pemrograman C dan Java \nuntuk menambah pemahaman",
-          "likeCount": 8,
-          "publishedAt": "2026-11-11T15:15:43Z"
-        },
-        {
-          "id": "UgxGFbQ0ku_-Ulhd_RR4AaABAg",
-          "author": "@ridaz3556",
-          "text": "ituloh, otw grinding dan menaklukkan semua problem leetcode menggunakan kuning dan gajah ",
-          "likeCount": 4,
-          "publishedAt": "2026-11-10T10:59:07Z"
-        },
-        {
-          "id": "Ugzf48HIZ1CRuukeBBl4AaABAg",
-          "author": "@muhammadnadhar4794",
-          "text": "Waduh 10 jam , kirain kang Eko ternyata kang arfy 😂",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T11:08:12Z"
-        },
-        {
-          "id": "Ugw9koniukHoTkMRXd94AaABAg",
-          "author": "@code4_4",
-          "text": "🎉🎉🎉",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T10:05:31Z"
-        },
-        {
-          "id": "UgxAmbYNIpTNitL9tql4AaABAg",
-          "author": "@bukantuantakur",
-          "text": "ahhhh, obat tidur nih 😹",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T10:34:35Z"
-        },
-        {
-          "id": "UgxwQtAhfBjhpPzBhf94AaABAg",
-          "author": "@muh.alfinmasykurmuharram6864",
-          "text": "10 + hours????\nMaan, this guy is menace...",
-          "likeCount": 1,
-          "publishedAt": "2026-11-10T10:22:38Z"
-        },
-        {
-          "id": "UgxZDtDu3rEOcd2-sZx4AaABAg",
-          "author": "@coco4805",
-          "text": "the best❤",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T14:19:52Z"
-        },
-        {
-          "id": "UgzV1gCGn_PdFJel6mJ4AaABAg",
-          "author": "@kaerazu_zu",
-          "text": "makasih bg ilmu gratis lagi",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T10:06:07Z"
-        },
-        {
-          "id": "Ugwwz1VeQyPYDfixPYZ4AaABAg",
-          "author": "@eusford",
-          "text": "wareg tenan",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T11:33:39Z"
-        },
-        {
-          "id": "UgzJhM5acZB1rbJqB4R4AaABAg",
-          "author": "@eusford",
-          "text": "saingan pzn ini mah",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T11:34:15Z"
-        },
-        {
-          "id": "UgwEPgVJHbvTSKL4U394AaABAg",
-          "author": "@alfisy123",
-          "text": "bang tolong buat oop juga",
-          "likeCount": 0,
-          "publishedAt": "2026-11-15T11:44:43Z"
-        },
-        {
-          "id": "UgwfWrZTCodg4aRb81J4AaABAg",
-          "author": "@nichola.7187",
-          "text": "10 jam?, bro kamu meremehkan kuota byu ku",
-          "likeCount": 0,
-          "publishedAt": "2026-11-10T10:29:43Z"
-        },
-        {
-          "id": "UgxsXTAWEHLf4y12Kr54AaABAg",
-          "author": "@Rizalkentons26",
-          "text": "masuk surga ya bang",
-          "likeCount": 0,
-          "publishedAt": "2026-11-14T16:52:08Z"
-        },
-        {
-          "id": "Ugwie7HteJBpmQrySgd4AaABAg",
-          "author": "@mhdyesa",
-          "text": "ilmu lagi ajaaa",
-          "likeCount": 0,
-          "publishedAt": "2026-11-15T02:00:39Z"
         }
       ]
     }
