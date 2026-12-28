@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:20:50+00:00",
+  "updatedAt": "2026-12-28T22:24:27+00:00",
   "videos": [
     {
       "id": "OidXN3ZsiPk",
@@ -7,18 +7,18 @@
       "publishedAt": "2026-12-26T13:38:51Z",
       "comments": [
         {
+          "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
+          "author": "@relvinarsenio",
+          "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
+          "likeCount": 1,
+          "publishedAt": "2026-12-26T13:46:51Z"
+        },
+        {
           "id": "UgwDRLubZgtTcP0GVRx4AaABAg",
           "author": "@neovecpp_",
           "text": "lesgoo cik lagi butuh nih ilmu penting buat optimisasi sebuah simulasi rendering dan SIMD mungkin.",
           "likeCount": 0,
           "publishedAt": "2026-12-26T17:03:47Z"
-        },
-        {
-          "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
-          "author": "@relvinarsenio",
-          "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
-          "likeCount": 0,
-          "publishedAt": "2026-12-26T13:46:51Z"
         },
         {
           "id": "UgwKsGPkVyf-AlU9isl4AaABAg",
@@ -42,25 +42,11 @@
       "publishedAt": "2026-12-14T11:12:25Z",
       "comments": [
         {
-          "id": "UgwaSVqUdAb7FvlTze54AaABAg",
-          "author": "@rezamaulana89",
-          "text": "josjis min",
-          "likeCount": 0,
-          "publishedAt": "2026-12-14T11:38:45Z"
-        },
-        {
           "id": "UgyOgHJzONDh47onHa94AaABAg",
           "author": "@llarinee",
           "text": "Hari hari dihujani ilmu oleh atmint\nBerkah always",
           "likeCount": 0,
           "publishedAt": "2026-12-14T11:26:37Z"
-        },
-        {
-          "id": "Ugz9q2feqCNbSRafFPF4AaABAg",
-          "author": "@BnnSidareja",
-          "text": "Bang ada les coding nggak",
-          "likeCount": 0,
-          "publishedAt": "2026-12-14T19:15:07Z"
         },
         {
           "id": "UgzB7HC07OpuljOAQnV4AaABAg",
@@ -70,11 +56,25 @@
           "publishedAt": "2026-12-15T00:27:06Z"
         },
         {
+          "id": "UgwaSVqUdAb7FvlTze54AaABAg",
+          "author": "@rezamaulana89",
+          "text": "josjis min",
+          "likeCount": 0,
+          "publishedAt": "2026-12-14T11:38:45Z"
+        },
+        {
           "id": "Ugx6gPgDLViIUYHoaRd4AaABAg",
           "author": "@siannas1452",
           "text": "Buah manggis buah kedondong... share nama browser nya dong.. 😆",
           "likeCount": 0,
           "publishedAt": "2026-12-15T13:30:47Z"
+        },
+        {
+          "id": "Ugz9q2feqCNbSRafFPF4AaABAg",
+          "author": "@BnnSidareja",
+          "text": "Bang ada les coding nggak",
+          "likeCount": 0,
+          "publishedAt": "2026-12-14T19:15:07Z"
         }
       ]
     },
