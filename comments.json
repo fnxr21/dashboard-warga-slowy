@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T07:00:28+00:00",
+  "updatedAt": "2026-12-29T19:55:11+00:00",
   "videos": [
     {
       "id": "OidXN3ZsiPk",
@@ -56,6 +56,13 @@
           "publishedAt": "2026-12-15T00:27:06Z"
         },
         {
+          "id": "Ugz9q2feqCNbSRafFPF4AaABAg",
+          "author": "@BnnSidareja",
+          "text": "Bang ada les coding nggak",
+          "likeCount": 0,
+          "publishedAt": "2026-12-14T19:15:07Z"
+        },
+        {
           "id": "Ugx6gPgDLViIUYHoaRd4AaABAg",
           "author": "@siannas1452",
           "text": "Buah manggis buah kedondong... share nama browser nya dong.. 😆",
@@ -68,13 +75,6 @@
           "text": "josjis min",
           "likeCount": 0,
           "publishedAt": "2026-12-14T11:38:45Z"
-        },
-        {
-          "id": "Ugz9q2feqCNbSRafFPF4AaABAg",
-          "author": "@BnnSidareja",
-          "text": "Bang ada les coding nggak",
-          "likeCount": 0,
-          "publishedAt": "2026-12-14T19:15:07Z"
         }
       ]
     },
