@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T06:16:23+00:00",
+  "updatedAt": "2026-12-30T14:26:24+00:00",
   "videos": [
     {
       "id": "OidXN3ZsiPk",
@@ -7,18 +7,18 @@
       "publishedAt": "2026-12-26T13:38:51Z",
       "comments": [
         {
-          "id": "UgwDRLubZgtTcP0GVRx4AaABAg",
-          "author": "@neovecpp_",
-          "text": "lesgoo cik lagi butuh nih ilmu penting buat optimisasi sebuah simulasi rendering dan SIMD mungkin.",
-          "likeCount": 0,
-          "publishedAt": "2026-12-26T17:03:47Z"
-        },
-        {
           "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
           "author": "@relvinarsenio",
           "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
           "likeCount": 1,
           "publishedAt": "2026-12-26T13:46:51Z"
+        },
+        {
+          "id": "UgwDRLubZgtTcP0GVRx4AaABAg",
+          "author": "@neovecpp_",
+          "text": "lesgoo cik lagi butuh nih ilmu penting buat optimisasi sebuah simulasi rendering dan SIMD mungkin.",
+          "likeCount": 0,
+          "publishedAt": "2026-12-26T17:03:47Z"
         },
         {
           "id": "UgwKsGPkVyf-AlU9isl4AaABAg",
