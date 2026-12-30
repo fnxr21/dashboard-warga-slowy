@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:55:11+00:00",
+  "updatedAt": "2026-12-30T06:16:23+00:00",
   "videos": [
     {
       "id": "OidXN3ZsiPk",
@@ -7,18 +7,18 @@
       "publishedAt": "2026-12-26T13:38:51Z",
       "comments": [
         {
-          "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
-          "author": "@relvinarsenio",
-          "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
-          "likeCount": 1,
-          "publishedAt": "2026-12-26T13:46:51Z"
-        },
-        {
           "id": "UgwDRLubZgtTcP0GVRx4AaABAg",
           "author": "@neovecpp_",
           "text": "lesgoo cik lagi butuh nih ilmu penting buat optimisasi sebuah simulasi rendering dan SIMD mungkin.",
           "likeCount": 0,
           "publishedAt": "2026-12-26T17:03:47Z"
+        },
+        {
+          "id": "UgyYPj-aQwH-_lpjYed4AaABAg",
+          "author": "@relvinarsenio",
+          "text": "Kak arfy, bikin kontek kayak gini tapi durasi lebih pendek dong.\nmisal 10 - 20 menit. kontennya menarik tapi kepanjangan durasinya",
+          "likeCount": 1,
+          "publishedAt": "2026-12-26T13:46:51Z"
         },
         {
           "id": "UgwKsGPkVyf-AlU9isl4AaABAg",
@@ -56,6 +56,13 @@
           "publishedAt": "2026-12-15T00:27:06Z"
         },
         {
+          "id": "UgwaSVqUdAb7FvlTze54AaABAg",
+          "author": "@rezamaulana89",
+          "text": "josjis min",
+          "likeCount": 0,
+          "publishedAt": "2026-12-14T11:38:45Z"
+        },
+        {
           "id": "Ugz9q2feqCNbSRafFPF4AaABAg",
           "author": "@BnnSidareja",
           "text": "Bang ada les coding nggak",
@@ -68,13 +75,6 @@
           "text": "Buah manggis buah kedondong... share nama browser nya dong.. 😆",
           "likeCount": 0,
           "publishedAt": "2026-12-15T13:30:47Z"
-        },
-        {
-          "id": "UgwaSVqUdAb7FvlTze54AaABAg",
-          "author": "@rezamaulana89",
-          "text": "josjis min",
-          "likeCount": 0,
-          "publishedAt": "2026-12-14T11:38:45Z"
         }
       ]
     },
